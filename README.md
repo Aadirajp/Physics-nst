@@ -1,53 +1,42 @@
 # Computational Physics Laboratory (NST-ADYPU) — 20-Min Exam Prep
 
-An interactive, multi-page exam preparation web application built with React 18, React Router, Tailwind CSS, and Framer Motion to teach **Computational Physics Laboratory (NST-ADYPU)** from zero prior Python library experience in 20 minutes.
+An interactive, multi-page exam preparation web application built with React 18, React Router, Tailwind CSS, and Framer Motion to teach **Computational Physics Laboratory (NST-ADYPU)** across **Lab 1** and **Lab 2**, with a persistent top **Lab Switcher (`Lab 1` | `Lab 2`)** and a live `20:00` countdown timer.
 
-## Features & 5-Module Architecture
-
-The app uses a persistent navigation masthead with a live `20:00` exam countdown timer, visited-module indicators, and step-by-step progression across 5 dedicated routes:
+## Lab 1 — Basics, NumPy/Matplotlib, Discretization & Projectile Motion
 
 1. **`/` — Mission Brief & Physics Simulation Basics**
    - Physical experiment vs. computational physics simulation breakdown.
-   - Interactive flip-cards comparing **Coding a Simulation** vs. **Black-Box GUI Tools** (transparency, equation/parameter control, open-source vs. MATLAB/COMSOL, transferable skills, reproducible notebooks).
+   - Interactive flip-cards comparing **Coding a Simulation** vs. **Black-Box GUI Tools**.
    - Interactive 4-stage pipeline stepper: `Physics Equation -> Discretize Time t -> NumPy Computation -> Matplotlib Visualization`.
-
 2. **`/libraries` — Minimalist NumPy & Matplotlib Lab**
-   - **Strict Syllabus Scope**: Covers only the exact functions tested—no extra clutter.
-   - **NumPy Playground**: Simultaneous element-wise array math (`x * 2`, `x ** 2`, `x**2 + 2*x + 1`), interactive `np.linspace(start, stop, num)` with live $\Delta t = \frac{\text{stop} - \text{start}}{\text{num} - 1}$ spacing (including the `(0, 4, 41)` preset), and a `np.radians()` vs. raw-degrees comparison for `np.cos()` and `np.sin()`.
-   - **Matplotlib Layer Builder**: Toggle `plt.plot()`, `plt.xlabel()`, `plt.ylabel()`, `plt.title()`, `ax.grid()`, `ax.legend()`, and `ax.set_facecolor('#1a1a1a')` to see the figure and script assemble live.
-
+   - Simultaneous element-wise array math (`x * 2`, `x ** 2`, `x**2 + 2*x + 1`), `np.linspace(start, stop, num)` with live $\Delta t$, `np.radians()` vs. raw degrees, and a live Matplotlib layer builder.
 3. **`/discretization` — Continuous World vs. Discrete Computer**
-   - Interactive vertical-throw visualizer for $y(t) = ut - \frac{1}{2}gt^2$ ($u = 20\text{ m/s}$, $g = 9.8\text{ m/s}^2$).
-   - `num` samples slider (`5`–`200`) showing discrete points snapping onto the continuous parabola alongside a live `(t, y)` table and peak-error readout.
-   - Built-in mini check on what changes vs. stays the same when changing `num`.
-
+   - Vertical-throw visualizer ($y(t) = ut - \frac{1}{2}gt^2$) with `num` samples slider (`5`–`200`), live `(t, y)` table, and mini-check.
 4. **`/projectile` — Interactive Projectile Simulator & `FuncAnimation` X-Ray**
-   - Live SVG simulator with launch speed $u$, angle $\theta$ (`0°–90°`), gravity $g$, play/pause/frame scrubbing (`0`–`199`), and a **Compare 30°, 45°, 60°** overlay proving equal range for complementary angles and maximum range at `45°`.
-   - Orthogonal animated velocity arrows: constant horizontal $V_x$ (`#00ffcc`) and changing vertical $V_y$ (`#ff9900`), plus a `transAxes`-style telemetry HUD.
-   - Clickable 15-step Lab 3 `FuncAnimation` script decoder highlighting common exam traps (`trail_line,` trailing-comma unpacking, `ax.quiver([0],[0],[0],[0], ...)`, `[:frame + 1]`, `set_offsets` vs. `set_UVC`, `0.3` visual scaling, `interval=25` ms, `blit=False`, `fig.patch.set_facecolor`).
+   - Live SVG simulator ($u$, $\theta$, $g$, `30°/45°/60°` comparison, `Vx`/`Vy` arrows, `transAxes` HUD) + 15-step code & exam-trap decoder.
+5. **`/drill` — Lab 1 Validation Checklist & 10-Question Exam Simulator**
+   - 4-invariant validation checklist + 10-question timed quiz with "Retry Missed Questions" mode.
 
-5. **`/drill` — 10-Question Exam Simulator & Validation Checklist**
-   - Interactive 4-invariant validation checklist (`x(0) = y(0) = 0`, `y(T) ≈ 0`, final `x == R`, and `vy` sign change at peak).
-   - Timed 10-question active-recall quiz with instant feedback, category breakdown, and a **Retry Missed Questions** mode.
+## Lab 2 — Numerical Modelling & Motion Simulation
 
-## Tech Stack
+1. **`/lab2` — Euler Method: Differential Equations to Numerical Updates**
+   - Finite-difference derivation stepper (`dx/dt = v`, `dv/dt = a`), Forward Euler update-order trap toggle, analytical baseline ($a = 2\text{ m/s}^2$), and interactive "First Three Updates by Hand" tracer ($t = 0.0 \to 0.3\text{ s}$).
+2. **`/lab2/euler-code` — Euler Loop, Step-Size Convergence & Exact Comparison**
+   - Interactive `dt` convergence explorer (`1.0`, `0.5`, `0.1`, `0.01`) with dual **Position vs Time** and **Velocity vs Time** plots (`'o-'` Euler vs `'--'` Exact), floating-point accumulation warning, and clickable script decoder.
+3. **`/lab2/jerk` — Introduction to Jerk & 2×2 Subplot Grids**
+   - Interactive derivative cascade for $x = t^3$ and practice task $x = 2t^3$ across synchronized `plt.subplots(2, 2)` panels, highlighting `np.full_like(t, 6.0)`, `ax.flat`, and `plt.tight_layout()`.
+4. **`/lab2/collision` — 1D Elastic Collision Simulator & `FuncAnimation` X-Ray**
+   - Live 1D track simulator with presets (`Heavy -> Light`, `Equal Masses`, `Light -> Heavy Stationary`), `dt` overlap explorer, momentum & kinetic energy conservation ledger, and clickable `Circle` patch / `blit=True` code decoder.
+5. **`/lab2/drill` — Lab 2 Validation Checklist & 10-Question Exam Simulator**
+   - 4-invariant validation checklist + 10-question timed quiz covering Euler, Jerk, Elastic Collisions, and animation traps with "Retry Missed Questions" mode.
 
-- **React 18** + **Vite**
-- **React Router DOM** (`react-router-dom`)
-- **Tailwind CSS v4**
-- **Framer Motion**
-- **Lucide React**
+## Tech Stack & Local Setup
+
+- React 18, Vite, React Router DOM (`react-router-dom`), Tailwind CSS v4, Framer Motion, Lucide React.
 - 100% client-side with zero external API keys required.
 
-## Getting Started
-
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
-
-# Build production bundle
 npm run build
 ```

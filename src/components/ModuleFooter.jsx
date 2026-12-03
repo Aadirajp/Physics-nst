@@ -1,12 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { MODULES } from '../data/routes';
+import { getLabForPath, getModulesForLab } from '../data/routes';
 
 export default function ModuleFooter({ currentPath }) {
-  const idx = MODULES.findIndex((m) => m.path === currentPath);
-  const prev = idx > 0 ? MODULES[idx - 1] : null;
-  const next = idx >= 0 && idx < MODULES.length - 1 ? MODULES[idx + 1] : null;
+  const labId = getLabForPath(currentPath);
+  const modules = getModulesForLab(labId);
+  const idx = modules.findIndex((m) => m.path === currentPath);
+  const prev = idx > 0 ? modules[idx - 1] : null;
+  const next = idx >= 0 && idx < modules.length - 1 ? modules[idx + 1] : null;
+  const restartPath = modules[0]?.path || '/';
 
   return (
     <div className="mt-14 pt-6 border-t border-[#DDD5C5] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -35,10 +38,10 @@ export default function ModuleFooter({ currentPath }) {
         </Link>
       ) : (
         <Link
-          to="/"
+          to={restartPath}
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F766E] hover:bg-[#115E59] text-sm font-semibold text-[#FDFBF6] transition-colors"
         >
-          <span>Review From Module 01</span>
+          <span>Review {labId === 'lab2' ? 'Lab 2' : 'Lab 1'} From Module 01</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       )}

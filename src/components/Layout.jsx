@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Pause, Play, RotateCcw, Check } from 'lucide-react';
-import { MODULES } from '../data/routes';
+import { getLabForPath, getModulesForLab } from '../data/routes';
 
 const EXAM_DURATION_SECONDS = 20 * 60;
 
@@ -9,6 +9,9 @@ export default function Layout({ children, visitedPaths }) {
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
   const [timerRunning, setTimerRunning] = useState(true);
   const location = useLocation();
+
+  const activeLab = getLabForPath(location.pathname);
+  const modules = getModulesForLab(activeLab);
 
   useEffect(() => {
     if (!timerRunning) return undefined;
@@ -25,43 +28,73 @@ export default function Layout({ children, visitedPaths }) {
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const secs = String(secondsLeft % 60).padStart(2, '0');
   const isUrgent = secondsLeft <= 120;
-  const currentIndex = MODULES.findIndex((m) => m.path === location.pathname);
-  const progressPct = ((currentIndex + 1) / MODULES.length) * 100;
+  const currentIndex = modules.findIndex((m) => m.path === location.pathname);
+  const progressPct = ((Math.max(0, currentIndex) + 1) / modules.length) * 100;
 
   return (
     <div className="min-h-screen bg-[#F6F2E9] text-[#191714] flex flex-col">
       {/* Persistent Cream Editorial Masthead */}
       <header className="sticky top-0 z-50 border-b border-[#DDD5C5] bg-[#F6F2E9]/95 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Brand */}
-          <NavLink to="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="w-8 h-8 rounded-md bg-[#191714] text-[#F6F2E9] flex items-center justify-center font-mono text-xs font-bold tracking-tight group-hover:bg-[#C82337] transition-colors">
-              φ
-            </div>
-            <div className="hidden sm:block leading-tight">
-              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7164]">
-                NST-ADYPU · Lab Prep
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          {/* Brand + Lab Switcher */}
+          <div className="flex items-center gap-3 shrink-0">
+            <NavLink to="/" className="flex items-center gap-2.5 group">
+              <div className="w-8 h-8 rounded-md bg-[#191714] text-[#F6F2E9] flex items-center justify-center font-mono text-xs font-bold tracking-tight group-hover:bg-[#C82337] transition-colors">
+                φ
               </div>
-              <div className="text-sm font-semibold tracking-tight text-[#191714]">
-                Computational Physics
+              <div className="hidden md:block leading-tight">
+                <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7164]">
+                  NST-ADYPU
+                </div>
+                <div className="text-sm font-semibold tracking-tight text-[#191714]">
+                  Comp Physics
+                </div>
               </div>
-            </div>
-          </NavLink>
+            </NavLink>
 
-          {/* 5-Route Navigation */}
+            {/* Lab 1 / Lab 2 Top Switcher */}
+            <div
+              role="group"
+              aria-label="Select Lab"
+              className="inline-flex items-center p-0.5 rounded-md bg-[#EFE9DC] border border-[#DDD5C5]"
+            >
+              <Link
+                to="/"
+                className={`px-2.5 py-1 rounded text-xs font-mono font-semibold transition-all ${
+                  activeLab === 'lab1'
+                    ? 'bg-[#191714] text-[#FDFBF6] shadow-xs'
+                    : 'text-[#5E574D] hover:text-[#191714]'
+                }`}
+              >
+                Lab 1
+              </Link>
+              <Link
+                to="/lab2"
+                className={`px-2.5 py-1 rounded text-xs font-mono font-semibold transition-all ${
+                  activeLab === 'lab2'
+                    ? 'bg-[#C82337] text-[#FDFBF6] shadow-xs'
+                    : 'text-[#5E574D] hover:text-[#191714]'
+                }`}
+              >
+                Lab 2
+              </Link>
+            </div>
+          </div>
+
+          {/* 5-Route Navigation for Active Lab */}
           <nav
             aria-label="Exam Modules"
-            className="flex items-center gap-1 overflow-x-auto no-scrollbar py-1"
+            className="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"
           >
-            {MODULES.map((mod) => {
+            {modules.map((mod) => {
               const visited = visitedPaths.has(mod.path);
               const isCurrent = location.pathname === mod.path;
               return (
                 <NavLink
                   key={mod.path}
                   to={mod.path}
-                  end={mod.path === '/'}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all ${
+                  end
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all ${
                     isCurrent
                       ? 'bg-[#191714] text-[#FDFBF6] shadow-xs'
                       : 'text-[#5E574D] hover:text-[#191714] hover:bg-[#EFE9DC]'
@@ -84,7 +117,7 @@ export default function Layout({ children, visitedPaths }) {
           </nav>
 
           {/* Live 20:00 Stopwatch */}
-          <div className="flex items-center gap-2 shrink-0 bg-[#FDFBF6] border border-[#DDD5C5] rounded-md px-2.5 py-1.5 shadow-[0_1px_0_rgba(25,23,20,0.04)]">
+          <div className="order-2 lg:order-3 flex items-center gap-2 shrink-0 bg-[#FDFBF6] border border-[#DDD5C5] rounded-md px-2.5 py-1.5 shadow-[0_1px_0_rgba(25,23,20,0.04)]">
             <span
               className={`w-2 h-2 rounded-full ${
                 isUrgent
