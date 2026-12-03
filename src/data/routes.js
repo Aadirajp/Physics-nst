@@ -1,0 +1,42 @@
+export const MODULES = [
+  {
+    id: 'mission',
+    step: '01',
+    path: '/',
+    shortTitle: 'Mission Brief',
+    title: 'Mission Brief & Physics Simulation Basics',
+    minutes: 3,
+  },
+  {
+    id: 'libraries',
+    step: '02',
+    path: '/libraries',
+    shortTitle: 'NumPy & MPL',
+    title: 'Minimalist NumPy & Matplotlib Lab',
+    minutes: 4,
+  },
+  {
+    id: 'discretization',
+    step: '03',
+    path: '/discretization',
+    shortTitle: 'Discretization',
+    title: 'Continuous World vs. Discrete Computer',
+    minutes: 3,
+  },
+  {
+    id: 'projectile',
+    step: '04',
+    path: '/projectile',
+    shortTitle: 'Projectile & Anim',
+    title: 'Interactive Projectile Simulator & FuncAnimation X-Ray',
+    minutes: 6,
+  },
+  {
+    id: 'drill',
+    step: '05',
+    path: '/drill',
+    shortTitle: 'Exam Drill',
+    title: '10-Question Exam Simulator & Validation Checklist',
+    minutes: 4,
+  },
+];
